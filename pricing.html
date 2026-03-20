@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — YourApp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+
+  <!-- Header -->
+  <header class="py-6 px-6 max-w-6xl mx-auto flex items-center justify-between">
+    <a href="#" class="text-xl font-bold tracking-tight">YourApp</a>
+    <nav class="flex items-center gap-6 text-sm text-gray-600">
+      <a href="#" class="hover:text-gray-900">Features</a>
+      <a href="#" class="hover:text-gray-900">Docs</a>
+      <a href="#" class="hover:text-gray-900 font-medium text-gray-900">Pricing</a>
+      <a href="#" class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">Sign in</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="text-center pt-16 pb-12 px-6">
+    <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Simple, transparent pricing</h1>
+    <p class="mt-4 text-lg text-gray-500 max-w-xl mx-auto">Start free. Scale as you grow. No hidden fees.</p>
+
+    <!-- Toggle -->
+    <div class="mt-8 inline-flex items-center gap-3 bg-white border border-gray-200 rounded-full px-2 py-1.5 shadow-sm">
+      <button id="btn-monthly"
+        onclick="setbilling('monthly')"
+        class="px-4 py-1.5 rounded-full text-sm font-medium transition bg-gray-900 text-white">
+        Monthly
+      </button>
+      <button id="btn-annual"
+        onclick="setbilling('annual')"
+        class="px-4 py-1.5 rounded-full text-sm font-medium transition text-gray-500 hover:text-gray-900">
+        Annual <span class="ml-1 text-xs text-emerald-600 font-semibold">Save 20%</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Plans -->
+  <section class="max-w-5xl mx-auto px-6 pb-24 grid gap-8 sm:grid-cols-3">
+
+    <!-- Free -->
+    <div class="bg-white border border-gray-200 rounded-2xl p-8 flex flex-col">
+      <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Free</p>
+      <div class="mt-4 flex items-end gap-1">
+        <span class="text-4xl font-extrabold">$0</span>
+        <span class="text-gray-500 mb-1">/mo</span>
+      </div>
+      <p class="mt-3 text-sm text-gray-500">Perfect for individuals and side projects.</p>
+      <ul class="mt-6 space-y-3 text-sm text-gray-700 flex-1">
+        <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Up to 3 projects</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 1 GB storage</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Community support</li>
+        <li class="flex items-center gap-2 text-gray-400"><span>✗</span> Custom domains</li>
+        <li class="flex items-center gap-2 text-gray-400"><span>✗</span> Team members</li>
+        <li class="flex items-center gap-2 text-gray-400"><span>✗</span> Analytics</li>
+      </ul>
+      <a href="#" class="mt-8 block text-center border border-gray-300 text-gray-700 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-50 transition">
+        Get started free
+      </a>
+    </div>
+
+    <!-- Pro (highlighted) -->
+    <div class="bg-gray-900 text-white rounded-2xl p-8 flex flex-col relative shadow-xl">
+      <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full">Most popular</span>
+      <p class="text-sm font-semibold text-gray-400 uppercase tracking-wide">Pro</p>
+      <div class="mt-4 flex items-end gap-1">
+        <span id="pro-price" class="text-4xl font-extrabold">$19</span>
+        <span id="pro-period" class="text-gray-400 mb-1">/mo</span>
+      </div>
+      <p id="pro-note" class="mt-3 text-sm text-gray-400 h-5"></p>
+      <ul class="mt-6 space-y-3 text-sm text-gray-300 flex-1">
+        <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Unlimited projects</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 50 GB storage</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Priority support</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Custom domains</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Up to 5 team members</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Analytics</li>
+      </ul>
+      <a href="#" class="mt-8 block text-center bg-emerald-500 hover:bg-emerald-400 text-white py-2.5 rounded-lg text-sm font-medium transition">
+        Start free trial
+      </a>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="bg-white border border-gray-200 rounded-2xl p-8 flex flex-col">
+      <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Enterprise</p>
+      <div class="mt-4 flex items-end gap-1">
+        <span id="ent-price" class="text-4xl font-extrabold">$79</span>
+        <span id="ent-period" class="text-gray-500 mb-1">/mo</span>
+      </div>
+      <p id="ent-note" class="mt-3 text-sm text-gray-500 h-5"></p>
+      <ul class="mt-6 space-y-3 text-sm text-gray-700 flex-1">
+        <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Unlimited projects</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 500 GB storage</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> 24/7 dedicated support</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Custom domains</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Unlimited team members</li>
+        <li class="flex items-center gap-2"><span class="text-emerald-500">✓</span> Advanced analytics + SSO</li>
+      </ul>
+      <a href="#" class="mt-8 block text-center border border-gray-300 text-gray-700 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-50 transition">
+        Contact sales
+      </a>
+    </div>
+
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-2xl mx-auto px-6 pb-24">
+    <h2 class="text-2xl font-bold text-center mb-10">Frequently asked questions</h2>
+    <div class="space-y-6 text-sm text-gray-600">
+      <div>
+        <p class="font-semibold text-gray-900">Can I switch plans later?</p>
+        <p class="mt-1">Yes. You can upgrade or downgrade at any time. Changes take effect on your next billing cycle.</p>
+      </div>
+      <div>
+        <p class="font-semibold text-gray-900">Is there a free trial?</p>
+        <p class="mt-1">Pro and Enterprise plans include a 14-day free trial. No credit card required.</p>
+      </div>
+      <div>
+        <p class="font-semibold text-gray-900">What payment methods do you accept?</p>
+        <p class="mt-1">We accept all major credit cards and PayPal. Enterprise customers can pay via invoice.</p>
+      </div>
+      <div>
+        <p class="font-semibold text-gray-900">Do you offer refunds?</p>
+        <p class="mt-1">Yes, we offer a 30-day money-back guarantee on all paid plans.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 py-8 text-center text-xs text-gray-400">
+    © 2026 YourApp, Inc. · <a href="#" class="hover:text-gray-600">Privacy</a> · <a href="#" class="hover:text-gray-600">Terms</a>
+  </footer>
+
+  <script>
+    const prices = {
+      monthly: { pro: '$19', ent: '$79', note: '' },
+      annual:  { pro: '$15', ent: '$63', note: 'Billed annually ($180/yr)' }
+    };
+
+    function setbilling(mode) {
+      const p = prices[mode];
+      document.getElementById('pro-price').textContent = p.pro;
+      document.getElementById('ent-price').textContent = p.ent;
+      document.getElementById('pro-note').textContent = mode === 'annual' ? 'Billed annually ($180/yr)' : '';
+      document.getElementById('ent-note').textContent = mode === 'annual' ? 'Billed annually ($756/yr)' : '';
+
+      const active = 'bg-gray-900 text-white';
+      const inactive = 'text-gray-500 hover:text-gray-900';
+      document.getElementById('btn-monthly').className = `px-4 py-1.5 rounded-full text-sm font-medium transition ${mode === 'monthly' ? active : inactive}`;
+      document.getElementById('btn-annual').className = `px-4 py-1.5 rounded-full text-sm font-medium transition ${mode === 'annual' ? active : inactive}`;
+    }
+  </script>
+
+</body>
+</html>
